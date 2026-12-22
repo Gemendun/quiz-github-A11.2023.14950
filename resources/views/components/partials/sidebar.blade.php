@@ -1,6 +1,6 @@
 <aside class="sidebar">
     <a class="sidebar-brand" href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : (auth()->user()->role === 'dokter' ? route('dokter.dashboard') : route('pasien.dashboard')) }}">
-        <span class="brand-icon" aria-hidden="true">✚</span>
+        <img class="brand-logo" src="{{ asset('images/logo-bengkot.png') }}" alt="Logo Bengkel Koding">
         <span class="brand-copy"><strong>Poliklinik</strong><small>{{ ucfirst(auth()->user()->role) }} Area</small></span>
     </a>
 
@@ -36,7 +36,7 @@
     body{font-family:'Plus Jakarta Sans',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;background:#f1f5f9;color:#1e293b}
     .sidebar{width:260px;min-height:100vh;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;color:#dbe4ff;background:linear-gradient(160deg,#1e2d6b 0%,#2d4499 60%,#1a2d7a 100%);box-shadow:4px 0 24px rgba(30,45,107,.2)}
     .sidebar-brand{display:flex;align-items:center;gap:12px;padding:22px 20px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none}
-    .brand-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.14);color:#fff;font-size:23px;font-weight:700}
+    .brand-logo{display:block;width:42px;height:42px;flex:0 0 42px;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(5,12,40,.2)}
     .brand-copy,.profile-copy{display:flex;flex-direction:column;min-width:0}.brand-copy strong{font-size:17px;line-height:1.35}.brand-copy small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c7d2fe;margin-top:3px}
     .sidebar-nav{flex:1;padding:22px 12px}.sidebar-heading{margin:0 10px 12px;color:#a5b4fc;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
     .nav-link{display:flex;align-items:center;gap:12px;margin:4px 0;padding:11px 13px;border:1px solid transparent;border-radius:10px;color:#dbe4ff;text-decoration:none;font-size:13px;font-weight:500;transition:background .18s,color .18s,border-color .18s}
