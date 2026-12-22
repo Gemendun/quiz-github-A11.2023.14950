@@ -1,30 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title }} - Poliklinik</title>
     <style>
-        body { font-family:Arial,sans-serif; background:#f3f4f6; margin:0; }
-        header { background:#1d4ed8; color:white; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
-        main { padding:32px; }
-        .card { background:white; border-radius:12px; padding:24px; max-width:700px; box-shadow:0 10px 30px #0001; }
-        button { border:0; background:#dc2626; color:white; padding:9px 14px; border-radius:6px; cursor:pointer; }
+        body{margin:0;background:#f1f5f9;color:#0f172a;font:15px Arial,sans-serif}
+        .shell{display:flex;min-height:100vh}
+        main{flex:1;padding:32px}
+        .card{max-width:760px;padding:26px;background:#fff;border-radius:12px;box-shadow:0 8px 24px #0f172a0d}
+        .card h1{margin-top:0}
+        .quick-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+        .quick-links a{padding:10px 14px;border-radius:7px;background:#2563eb;color:#fff;text-decoration:none}
     </style>
 </head>
 <body>
-<header>
-    <strong>Poliklinik</strong>
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit">Logout</button>
-    </form>
-</header>
-<main>
-    <div class="card">
-        <h1>{{ $title }}</h1>
-        <p>Login berhasil sebagai <strong>{{ $role }}</strong>: {{ auth()->user()->nama }}</p>
-    </div>
-</main>
+<div class="shell">
+    @include('components.partials.sidebar')
+    <main>
+        <section class="card">
+            <h1>{{ $title }}</h1>
+            <p>Selamat datang, <strong>{{ auth()->user()->nama }}</strong>.</p>
+            <p>Anda masuk sebagai {{ strtolower($role) }}. Pilih modul dari sidebar untuk melanjutkan pekerjaan.</p>
+            <div class="quick-links">
+                @if ($role === 'Admin')
+                    <a href="{{ route('obat.index') }}">Manajemen Obat</a>
+                @elseif ($role === 'Dokter')
+                    <a href="{{ route('dokter.periksa.index') }}">Periksa Pasien</a>
+                    <a href="{{ route('dokter.riwayat.index') }}">Riwayat Pasien</a>
+                @else
+                    <a href="{{ route('pasien.daftar-poli.index') }}">Daftar Poli</a>
+                @endif
+            </div>
+        </section>
+    </main>
+</div>
 </body>
 </html>

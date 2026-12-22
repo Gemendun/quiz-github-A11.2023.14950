@@ -10,6 +10,10 @@
     @elseif (auth()->user()->role === 'pasien')
         <a class="nav-link {{ request()->routeIs('pasien.daftar-poli.*') ? 'active' : '' }}" href="{{ route('pasien.daftar-poli.index') }}">Daftar Poli</a>
     @endif
+    <form class="logout-form" method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button class="logout-button" type="submit">Keluar</button>
+    </form>
 </aside>
 <style>
     .sidebar{width:230px;min-height:100vh;background:#172554;color:#fff;padding:24px;box-sizing:border-box;flex-shrink:0}
@@ -17,5 +21,6 @@
     .role-label{font-size:12px;text-transform:uppercase;color:#bfdbfe;margin:0 0 10px}
     .nav-link{display:block;color:#dbeafe;text-decoration:none;padding:11px 13px;border-radius:7px}
     .nav-link:hover,.nav-link.active{background:#2563eb;color:#fff}
-    @media(max-width:650px){.sidebar{width:100%;min-height:0;padding:16px}.brand{margin-bottom:12px}}
+    .logout-form{margin-top:28px}.logout-button{width:100%;text-align:left;padding:11px 13px;border:0;border-radius:7px;background:transparent;color:#dbeafe;cursor:pointer;font:inherit}.logout-button:hover{background:#1e3a8a;color:#fff}
+    @media(max-width:650px){.shell{flex-direction:column}.sidebar{width:100%;min-height:0;padding:16px}.brand{margin-bottom:12px}.logout-form{margin-top:8px}}
 </style>
