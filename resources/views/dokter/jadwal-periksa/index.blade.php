@@ -5,6 +5,7 @@
 <body><div class="shell">
 @include('components.partials.sidebar')
 <main>
+    @include('components.partials.header')
     <div class="top"><h1>Jadwal Periksa</h1><a class="btn" href="{{ route('jadwal-periksa.create') }}">Tambah Jadwal</a></div>
     @if (session('success'))<div class="flash">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="flash" style="background:#fee2e2;color:#991b1b">{{ $errors->first() }}</div>@endif

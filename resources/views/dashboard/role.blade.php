@@ -18,6 +18,7 @@
 <div class="shell">
     @include('components.partials.sidebar')
     <main>
+    @include('components.partials.header')
         <section class="card">
             <h1>{{ $title }}</h1>
             <p>Selamat datang, <strong>{{ auth()->user()->nama }}</strong>.</p>
