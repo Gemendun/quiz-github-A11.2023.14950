@@ -7,6 +7,9 @@ use App\Http\Controllers\DokterController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
+use App\Http\Controllers\Dokter\PeriksaController;
+use App\Http\Controllers\Dokter\RiwayatController;
+use App\Http\Controllers\Pasien\DaftarPoliController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,8 +32,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
 Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () {
     Route::get('/dashboard', [DokterController::class, 'dashboard'])->name('dokter.dashboard');
     Route::resource('jadwal-periksa', JadwalPeriksaController::class)->except(['show'])->names('jadwal-periksa');
+    Route::get('/periksa', [PeriksaController::class, 'index'])->name('dokter.periksa.index');
+    Route::get('/periksa/{daftarPoli}/create', [PeriksaController::class, 'create'])->name('dokter.periksa.create');
+    Route::post('/periksa/{daftarPoli}', [PeriksaController::class, 'store'])->name('dokter.periksa.store');
+    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('dokter.riwayat.index');
 });
 
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {
     Route::get('/dashboard', [PasienController::class, 'dashboard'])->name('pasien.dashboard');
+    Route::get('/daftar-poli', [DaftarPoliController::class, 'index'])->name('pasien.daftar-poli.index');
+    Route::get('/daftar-poli/create', [DaftarPoliController::class, 'create'])->name('pasien.daftar-poli.create');
+    Route::post('/daftar-poli', [DaftarPoliController::class, 'store'])->name('pasien.daftar-poli.store');
 });
