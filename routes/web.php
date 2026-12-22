@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DokterController;
 use App\Http\Controllers\PasienController;
+use App\Http\Controllers\Admin\ObatController;
+use App\Http\Controllers\Dokter\JadwalPeriksaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,10 +23,12 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::resource('obat', ObatController::class)->except(['show'])->names('obat');
 });
 
 Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () {
     Route::get('/dashboard', [DokterController::class, 'dashboard'])->name('dokter.dashboard');
+    Route::resource('jadwal-periksa', JadwalPeriksaController::class)->except(['show'])->names('jadwal-periksa');
 });
 
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {
